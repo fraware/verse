@@ -1,5 +1,4 @@
-import { useState } from "react";
-import type { SyntheticEvent } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Textarea } from "@/components/ui/textarea";
 import { Card } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
@@ -15,18 +14,19 @@ interface WritingCanvasProps {
 export const WritingCanvas = ({ content, onContentChange, onPassageSelect, placeholder }: WritingCanvasProps) => {
   const [isFocused, setIsFocused] = useState(false);
 
-  /** Capture native selections on both pointer release and keyboard navigation. */
-  const captureSelection = (event: SyntheticEvent<HTMLTextAreaElement>) => {
-    const field = event.currentTarget;
-    if (field.selectionEnd > field.selectionStart) {
-      onPassageSelect?.({
-        start: field.selectionStart,
-        end: field.selectionEnd,
-        text: field.value.slice(field.selectionStart, field.selectionEnd),
-        source: field.value,
-      });
-    }
-  };
+  const textarea = useRef<HTMLTextAreaElement>(null);
+
+  // The native select event also covers changes made with touch selection handles.
+  useEffect(() => {
+    const field = textarea.current;
+    if (!field || !onPassageSelect) return;
+    const capture = () => {
+      const { selectionStart: start, selectionEnd: end, value: source } = field;
+      if (end > start) onPassageSelect({ start, end, text: source.slice(start, end), source });
+    };
+    field.addEventListener("select", capture);
+    return () => field.removeEventListener("select", capture);
+  }, [onPassageSelect]);
 
   return (
     <Card className={cn(
@@ -38,9 +38,7 @@ export const WritingCanvas = ({ content, onContentChange, onPassageSelect, place
           id="poem-content"
           value={content}
           onChange={(e) => onContentChange(e.target.value)}
-          onSelect={captureSelection}
-          onMouseUp={captureSelection}
-          onKeyUp={captureSelection}
+          ref={textarea}
           onFocus={() => setIsFocused(true)}
           onBlur={() => setIsFocused(false)}
           placeholder={placeholder || "Begin your verse..."}
@@ -48,7 +46,7 @@ export const WritingCanvas = ({ content, onContentChange, onPassageSelect, place
             "min-h-[500px] resize-none border-none bg-transparent",
             "font-literary text-lg leading-relaxed tracking-wide",
             "placeholder:text-muted-foreground/60 placeholder:italic",
-            "focus-visible:ring-0 focus-visible:ring-offset-0",
+            "focus-visible:ring-2 motion-reduce:transition-none",
             "text-foreground/90"
           )}
         />

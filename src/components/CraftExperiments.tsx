@@ -29,10 +29,15 @@ export function CraftExperiments({ content, selection, onApply, canUndo, onUndo 
     setPreview(previewCraftOperation(content, selected, operation));
   }
 
+  function dismissPreview() {
+    setPreview(null);
+    document.getElementById("poem-content")?.focus();
+  }
+
   function apply() {
     if (!currentPreview) return;
     onApply(currentPreview);
-    setPreview(null);
+    dismissPreview();
   }
 
   return (
@@ -77,12 +82,12 @@ export function CraftExperiments({ content, selection, onApply, canUndo, onUndo 
             <p className="text-xs text-muted-foreground">
               Complete draft preview. Read the change in context before deciding.
             </p>
-            <pre aria-label="Proposed full draft" className="font-literary text-sm whitespace-pre-wrap break-words overflow-y-auto max-h-48">
+            <pre tabIndex={0} aria-label="Proposed full draft" className="font-literary text-sm whitespace-pre-wrap break-words overflow-y-auto max-h-48">
               {currentPreview.result}
             </pre>
             <div className="flex flex-wrap gap-2">
               <Button size="sm" onClick={apply}>Apply preview to draft</Button>
-              <Button size="sm" variant="ghost" onClick={() => setPreview(null)}>Cancel preview</Button>
+              <Button size="sm" variant="ghost" onClick={dismissPreview}>Cancel preview</Button>
             </div>
           </section>
         )}

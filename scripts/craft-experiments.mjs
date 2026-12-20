@@ -83,6 +83,44 @@ try {
   await page.locator("header").getByText("Modified", { exact: true }).waitFor();
   assert.equal(await editor.inputValue(), "New writing from the author");
 
+  if (engine === "chromium") {
+    const mobile = await browser.newContext({
+      viewport: { width: 375, height: 812 }, hasTouch: true, isMobile: true, reducedMotion: "reduce",
+    });
+    const phone = await mobile.newPage();
+    await phone.goto(root + "write");
+    const canvas = phone.getByLabel("Poem", { exact: true });
+    const draft = Array.from({ length: 60 }, (_, i) => `River stone ${i}`).join("\n");
+    await canvas.fill(draft);
+    // Emulate the resulting native selection. OS drag handles need a physical device.
+    await canvas.tap();
+    await canvas.evaluate(field => field.setSelectionRange(0, 5));
+    await phone.getByText("River", { exact: true }).waitFor();
+    const echo = phone.getByRole("button", { name: "Preview echo" });
+    await echo.tap();
+    const preview = phone.getByLabel("Proposed full draft");
+    const proposed = await preview.innerText();
+    assert.equal(await canvas.inputValue(), draft);
+    assert.equal(proposed, "River\n" + draft);
+    assert.ok(await preview.evaluate(node => {
+      node.scrollTop = node.scrollHeight;
+      return node.scrollTop > 0;
+    }), "Long previews must scroll independently");
+    assert.ok(await phone.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    await phone.getByRole("button", { name: "Cancel preview" }).tap();
+    assert.equal(await canvas.inputValue(), draft);
+    assert.ok(await canvas.evaluate(field => document.activeElement === field), "Focus after cancel");
+    await echo.tap();
+    assert.equal(await preview.innerText(), proposed);
+    await phone.getByRole("button", { name: "Apply preview to draft" }).tap();
+    assert.equal(await canvas.inputValue(), proposed);
+    assert.ok(await canvas.evaluate(field => document.activeElement === field), "Focus after apply");
+    await phone.getByRole("button", { name: "Undo experiment" }).tap();
+    assert.equal(await canvas.inputValue(), draft);
+    assert.deepEqual(await poemsIn(phone), []);
+    await mobile.close();
+  }
+
   console.log(`PASS (${engine}): local preview, guarded apply/undo, invalidation, keyboard selection and explicit saving`);
   await context.close();
 } finally {
