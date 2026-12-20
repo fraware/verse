@@ -6,7 +6,7 @@
 
 </div>
 
-Verse is a place to draft, revise, and collect poems without handing them to a cloud service. Its typography, warm paper and ink palette, and considered spacing draw from the printed page. The interface is intentionally small, leaving room for the writing itself.
+Verse is a place to draft, revise, and collect poems without handing them to a cloud service. Its typography, white background, and considered spacing draw from the printed page. The interface is intentionally small, leaving room for the writing itself.
 
 | **Compose** | **Explore** | **Keep** |
 | :--- | :--- | :--- |
@@ -63,7 +63,7 @@ The `/verse/` base path is configured for this repository. Another repository na
 
 ## The workshop behind the page
 
-Verse is a React, TypeScript, Vite, and Tailwind CSS 4 application. It uses locally bundled Crimson Text and IBM Plex Mono fonts, the browser's IndexedDB for poem storage, and a static catalogue of literary examples.
+Verse is a React, TypeScript, Vite, and Tailwind CSS 4 application. It uses locally bundled Crimson Text Regular, the browser's IndexedDB for poem storage, and a static catalogue of literary examples.
 
 Its [GitHub Actions pipeline](.github/workflows/ci.yml) checks TypeScript, lint, unit tests, the complete dependency audit, browser-local privacy, data integrity, backup freshness, brand consistency, visual styling, and automated accessibility before publication. Browser regression tests run in Chromium, Firefox, and WebKit. Automated accessibility tests do not replace manual assistive-technology review.
 

@@ -25,7 +25,7 @@ function ScaleQuestion({
 }) {
   return (
     <fieldset className="space-y-2">
-      <legend className="text-sm font-medium">{label}</legend>
+      <legend className="text-sm font-normal">{label}</legend>
       <div className="flex flex-wrap gap-3">
         {scaleOptions.map(score => (
           <label key={score} className="inline-flex items-center gap-1 text-sm">
@@ -135,7 +135,7 @@ export default function Study() {
           <div className="flex items-center gap-3">
             <VerseMark />
             <div>
-              <h1 className="text-xl font-bold">Verse</h1>
+              <h1 className="text-xl font-normal">Verse</h1>
               <p className="text-xs text-muted-foreground">Voluntary writing study</p>
             </div>
           </div>
@@ -145,7 +145,7 @@ export default function Study() {
       <main className="mx-auto max-w-3xl px-5 py-9 space-y-6">
         <div className="space-y-3">
           <p className="text-xs uppercase tracking-widest text-literary-sage">Research instrument · Pilot v1</p>
-          <h2 className="text-3xl font-semibold">A small study of writing tools</h2>
+          <h2 className="text-3xl font-normal">A small study of writing tools</h2>
           <p className="text-muted-foreground leading-relaxed">
             Three brief writing tasks compare unaided revision, curated examples and
             selected-text craft experiments. Each task uses a different sample poem.
@@ -177,7 +177,7 @@ export default function Study() {
                 A valid code fixes the order of conditions and prompts.
               </p>
               <div className="space-y-2">
-                <label htmlFor="pilot-code" className="block text-sm font-medium">Allocation code</label>
+                <label htmlFor="pilot-code" className="block text-sm font-normal">Allocation code</label>
                 <input id="pilot-code" type="number" min="0" max="35" step="1"
                   className="block w-32 rounded-md border bg-background px-3 py-2 text-sm"
                   value={codeText} onChange={event => setCodeText(event.target.value)} />
@@ -211,7 +211,7 @@ export default function Study() {
             </CardHeader>
             <CardContent className="space-y-5">
               <div className="space-y-2">
-                <h3 className="font-medium">Your assigned approach</h3>
+                <h3 className="font-normal">Your assigned approach</h3>
                 {trial.condition === "unaided" && (
                   <p className="text-sm text-muted-foreground">
                     Revise the sample by typing in the writing room. Do not use Literary
@@ -232,7 +232,7 @@ export default function Study() {
                 )}
               </div>
               <div className="space-y-2">
-                <h3 className="font-medium">Sample text to revise</h3>
+                <h3 className="font-normal">Sample text to revise</h3>
                 <pre className="whitespace-pre-wrap font-literary text-base bg-background rounded-md border p-4">{stimulus.lines}</pre>
                 <div className="flex flex-wrap gap-2">
                   <Button variant="outline" onClick={() => void copyPrompt()}><Clipboard className="h-4 w-4 mr-2" /> Copy sample text</Button>
@@ -245,7 +245,7 @@ export default function Study() {
               </p>
               <form className="space-y-5 border-t pt-4" onSubmit={submitTrial}>
                 <fieldset className="space-y-2">
-                  <legend className="text-sm font-medium">Did you complete a revision?</legend>
+                  <legend className="text-sm font-normal">Did you complete a revision?</legend>
                   <div className="flex gap-5 text-sm">
                     <label className="flex items-center gap-2"><input type="radio" name="completed" checked={taskCompleted === true} onChange={() => setTaskCompleted(true)} required /> Yes</label>
                     <label className="flex items-center gap-2"><input type="radio" name="completed" checked={taskCompleted === false} onChange={() => setTaskCompleted(false)} required /> No</label>
@@ -256,7 +256,7 @@ export default function Study() {
                 <ScaleQuestion id="friction" label="How much difficulty did you encounter using the assigned approach?"
                   value={friction} onChange={setFriction} minimum="None" maximum="A great deal" />
                 <fieldset className="space-y-2">
-                  <legend className="text-sm font-medium">Did you follow the assigned tool instructions?</legend>
+                  <legend className="text-sm font-normal">Did you follow the assigned tool instructions?</legend>
                   <div className="flex gap-5 text-sm">
                     <label className="flex items-center gap-2"><input type="radio" name="adherence" checked={adherence === true} onChange={() => setAdherence(true)} required /> Yes</label>
                     <label className="flex items-center gap-2"><input type="radio" name="adherence" checked={adherence === false} onChange={() => setAdherence(false)} required /> No</label>

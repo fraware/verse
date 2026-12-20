@@ -106,7 +106,7 @@ export default function Collection() {
           </Button>
         </div>
         <header className="mb-7">
-          <h1 className="text-4xl font-bold text-foreground flex items-center gap-3">
+          <h1 className="text-4xl font-normal text-foreground flex items-center gap-3">
             <BookOpen className="h-9 w-9 text-literary-sage" /> My Collection
           </h1>
           <p className="mt-2 text-muted-foreground">Saved only in this browser. Download backups to protect your work.</p>
@@ -143,7 +143,7 @@ export default function Collection() {
           <Card className="border-literary-sage/20">
             <CardContent className="py-16 text-center">
               <BookOpen className="h-12 w-12 text-literary-sage/50 mx-auto mb-4" />
-              <h2 className="text-xl font-semibold">Your collection is empty</h2>
+              <h2 className="text-xl font-normal">Your collection is empty</h2>
               <p className="my-4 text-muted-foreground">Write a poem or restore a previous backup.</p>
               <Button onClick={() => navigate("/write")}>Begin writing</Button>
             </CardContent>
@@ -151,7 +151,7 @@ export default function Collection() {
         ) : (
           <div className="grid gap-6 lg:grid-cols-3">
             <section className="lg:col-span-1 space-y-3" aria-label="Saved poems">
-              <h2 className="font-semibold mb-3">{poems.length} saved {poems.length === 1 ? "poem" : "poems"}</h2>
+              <h2 className="font-normal mb-3">{poems.length} saved {poems.length === 1 ? "poem" : "poems"}</h2>
               {poems.map(poem => (
                 <Card key={poem.id} className={selectedPoem?.id === poem.id ? "border-primary bg-secondary" : "border-muted"}>
                   <CardContent className="p-3 flex items-center gap-2">
@@ -161,7 +161,7 @@ export default function Collection() {
                       aria-current={selectedPoem?.id === poem.id ? "true" : undefined}
                       onClick={() => { setSelectedId(poem.id); setEditingId(null); editingBaseline.current = null; }}
                     >
-                      <span className="block font-semibold truncate">{poem.title}</span>
+                      <span className="block font-normal truncate">{poem.title}</span>
                       <span className="block text-sm text-muted-foreground line-clamp-2 whitespace-pre-wrap">{poem.content}</span>
                     </button>
                     <Button

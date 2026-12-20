@@ -13,7 +13,7 @@ async function check(viewport) {
     await page.goto(base);
     await page.evaluate(() => document.fonts.ready);
     const landing = await page.evaluate(() => {
-      const hero = document.querySelector("main h2");
+      const hero = document.querySelector("main h1");
       const action = document.querySelector("a[href$='/write']");
       if (!hero || !action) throw new Error("Required landing elements absent");
       const h = getComputedStyle(hero);
@@ -30,12 +30,26 @@ async function check(viewport) {
       };
     });
     assert.match(landing.titleFamily, /Crimson Text/i);
+    assert.equal(landing.titleWeight, "400");
     assert.ok(landing.titleSize >= (viewport.width < 600 ? 42 : 52), JSON.stringify(landing));
-    assert.equal(landing.bodyBackground, "rgb(250, 249, 246)");
-    assert.equal(landing.actionBackground, "rgb(37, 37, 31)");
+    assert.equal(landing.bodyBackground, "rgb(255, 255, 255)");
+    assert.equal(landing.actionBackground, "rgb(16, 76, 54)");
     assert.equal(landing.hasOverflow, false, JSON.stringify(landing));
 
-    await page.goto(base + "write");
+    for (const route of ["", "study", "collection", "write"]) {
+      if (route) await page.goto(base + route);
+      await page.locator("main").waitFor();
+      const inconsistent = await page.evaluate(() =>
+        [...document.querySelectorAll("body *")].filter(element => {
+          if (!element.getClientRects().length || !element.textContent.trim()) return false;
+          const style = getComputedStyle(element);
+          return !style.fontFamily.includes("Crimson Text") ||
+            style.fontWeight !== "400" || style.fontStyle !== "normal";
+        }).map(element => element.tagName)
+      );
+      assert.deepEqual(inconsistent, [], "Expected Crimson Text Regular on /" + route);
+    }
+
     const writing = await page.evaluate(() => {
       const main = document.querySelector("main > div");
       const input = document.querySelector("#poem-content");

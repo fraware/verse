@@ -45,7 +45,7 @@ async function navigate(url) {
 
 try {
   await navigate(root);
-  await page.getByRole("heading", { name: "Refine Your Poetic Voice" }).waitFor();
+  await page.getByRole("heading", { name: "Verse", exact: true }).waitFor();
   await page.screenshot({ path: `${screenshots}/landing.png`, fullPage: true });
   await page.setViewportSize({ width: 390, height: 844 });
   await page.screenshot({ path: `${screenshots}/landing-mobile.png`, fullPage: true });

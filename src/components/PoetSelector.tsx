@@ -33,7 +33,7 @@ export const PoetSelector = ({ selectedPoet, onPoetSelect }: PoetSelectorProps) 
               <SelectItem key={poet.id} value={poet.id}
                 className="font-literary focus:bg-accent focus:text-accent-foreground">
                 <div className="flex flex-col">
-                  <span className="font-medium">{poet.name}</span>
+                  <span className="font-normal">{poet.name}</span>
                   <span className="text-xs text-muted-foreground">{poet.period}</span>
                 </div>
               </SelectItem>
@@ -45,7 +45,7 @@ export const PoetSelector = ({ selectedPoet, onPoetSelect }: PoetSelectorProps) 
           <div className="mt-4 p-4 bg-background/30 rounded-md border border-muted">
             <div className="flex items-center gap-2 mb-2">
               <User className="h-4 w-4 text-literary-sage" />
-              <span className="font-medium font-literary text-sm">{selected.name}</span>
+              <span className="font-normal font-literary text-sm">{selected.name}</span>
               <Badge variant="secondary" className="text-xs font-literary">{selected.style}</Badge>
             </div>
             <p className="text-xs text-muted-foreground font-literary leading-relaxed">
