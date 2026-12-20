@@ -35,9 +35,10 @@ jobs:
       - run: npm run build
       - run: npm run verify:dist
 
+  # Playwright 1.56.1 provides browser builds for Ubuntu 24.04, not 26.04.
   browser:
     needs: quality
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v7
@@ -80,7 +81,7 @@ jobs:
 
   accessibility:
     needs: quality
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
