@@ -18,6 +18,15 @@ Saved poems are stored as individual records in the browser IndexedDB database `
 
 `selected_poet` is optional. The `is_public` field is a legacy local schema field; **it does not publish writing** and does not implement access control. Publication only occurs through explicit third-party sharing. Unknown schema versions are rejected during backup import.
 
+## Making and checking a backup
+
+1. Save your latest edits. Open **My Collection** and choose **Export backup**.
+2. Find the new `verse-backup-YYYY-MM-DD.json` in your downloads. Open it in a local text editor. The file contains your writing in plain text. Keep it off online validators and public issue trackers.
+3. Look for `"schemaVersion": 1` and the `poems` list. Check the titles you expect and compare a recent poem’s `content` with its latest saved lines. An empty list means the file contains no poems.
+4. Store the file somewhere private, such as an encrypted drive. Keep the original until you have checked your writing in the destination collection.
+
+To test recovery, open Verse in a separate, empty browser profile and choose **My Collection → Restore backup**. Select the file and check the imported titles and text. Testing in your usual collection risks mistaking existing poems for recovered copies.
+
 ## Backup format
 
 ```json
@@ -28,7 +37,9 @@ Saved poems are stored as individual records in the browser IndexedDB database `
 }
 ```
 
-The exported file contains all writing in plain text: protect it accordingly. Import is capped at 20 MB; invalid JSON, malformed documents, and duplicate IDs are rejected. An import adds new IDs and keeps existing records in collisions. This is **merge-only**, not a restore-to-exact-state operation. Export a backup before importing, deleting, or clearing site data.
+**Restore backup merges by ID.** Verse adds missing IDs, keeps the current text for IDs already present, and leaves other poems in place. To recover an earlier version of a poem, import into an empty profile and copy the text you want.
+
+Import accepts files up to 20 MiB (20,971,520 bytes) and rejects invalid JSON, malformed documents, and duplicate IDs within a file. Export has no matching size check. Check the file size and verify recovery prior to clearing site data.
 
 ## Optional usability pilot
 
