@@ -10,10 +10,10 @@ const base = process.env.GITHUB_PAGES === 'true' ? '/verse/' : '/';
 if (!html.includes(`${base}assets/`)) {
   throw new Error(`Expected asset URLs beneath ${base}assets/`);
 }
-if (!html.includes(`${base}assets/verse-mark.svg`)) {
+if (!html.includes(`${base}assets/verse-feather.svg`)) {
   throw new Error('Brand icon URL does not respect Vite base path');
 }
-if (!existsSync(join(outputDir, 'assets', 'verse-mark.svg'))) {
+if (!existsSync(join(outputDir, 'assets', 'verse-feather.svg'))) {
   throw new Error('Missing original Verse artwork');
 }
 const references = [...html.matchAll(/(?:src|href)="(\/[^"]+\.(?:js|css))"/g)].map(match => match[1]);
@@ -44,7 +44,7 @@ if (!fonts.some(name => name.endsWith('.woff2')) ||
 if (!existsSync(join(outputDir, 'fonts', 'crimson-text-OFL.txt'))) {
   throw new Error('Missing redistributable font license notices');
 }
-if (!bundleText.includes('verse-mark.svg')) {
+if (!bundleText.includes('verse-feather.svg')) {
   throw new Error('Application bundle does not reference the favicon as its brand mark');
 }
 console.log(`Built website validated for base ${base}, shared artwork, and self-hosted fonts`);

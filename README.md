@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="./public/assets/verse-mark.svg" width="96" height="96" alt="Verse logo" />
+<img src="./public/assets/verse-feather.svg" width="96" height="96" alt="Verse ink feather" />
 
 <h1>Verse</h1>
 

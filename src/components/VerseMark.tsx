@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 export function VerseMark({ className }: { className?: string }) {
   return (
     <img
-      src={`${import.meta.env.BASE_URL}assets/verse-mark.svg`}
+      src={`${import.meta.env.BASE_URL}assets/verse-feather.svg`}
       alt=""
       aria-hidden="true"
       width={40}
