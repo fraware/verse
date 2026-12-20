@@ -31,8 +31,8 @@ async function check(viewport) {
     });
     assert.match(landing.titleFamily, /Crimson Text/i);
     assert.ok(landing.titleSize >= (viewport.width < 600 ? 42 : 52), JSON.stringify(landing));
-    assert.notEqual(landing.bodyBackground, "rgba(0, 0, 0, 0)");
-    assert.notEqual(landing.actionBackground, "rgba(0, 0, 0, 0)");
+    assert.equal(landing.bodyBackground, "rgb(250, 249, 246)");
+    assert.equal(landing.actionBackground, "rgb(37, 37, 31)");
     assert.equal(landing.hasOverflow, false, JSON.stringify(landing));
 
     await page.goto(base + "write");

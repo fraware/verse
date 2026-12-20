@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>Verse</title>
+  <rect width="64" height="64" rx="4" fill="#25251f"/>
+  <path fill="#faf9f6" d="M6 13h23v2c-6 0-7 1-5 6l10 23 10-23c2-5 0-6-6-6v-2h19v2c-5 0-7 2-9 7L34 54h-4L15 22c-2-5-4-7-9-7Z"/>
+  <path fill="#faf9f6" d="m33 19 3.5 5.5L33 30l-3.5-5.5Z"/>
+</svg>

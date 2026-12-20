@@ -1,12 +1,12 @@
 <div align="center">
 
-<img src="./public/assets/verse-mark.jpg" width="96" height="96" alt="Verse logo" />
+<img src="./public/assets/verse-mark.svg" width="96" height="96" alt="Verse logo" />
 
 <h1>Verse</h1>
 
 </div>
 
-Verse is a place to draft, revise, and collect poems without handing them to a cloud service. Its typography, warm parchment palette, and considered spacing draw from the printed page. The interface is intentionally small, leaving room for the writing itself.
+Verse is a place to draft, revise, and collect poems without handing them to a cloud service. Its typography, warm paper and ink palette, and considered spacing draw from the printed page. The interface is intentionally small, leaving room for the writing itself.
 
 | **Compose** | **Explore** | **Keep** |
 | :--- | :--- | :--- |

@@ -226,16 +226,18 @@ export default function Index() {
   return (
     <div className="min-h-screen bg-background font-literary">
       <header className="sticky top-0 z-10 border-b bg-background/95 backdrop-blur-sm">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-3">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-3 max-sm:grid max-sm:grid-cols-[1fr_auto]">
           <div className="flex items-center gap-3">
             <VerseMark />
             <div><h1 className="text-xl font-bold">Verse</h1><p className="text-xs text-muted-foreground">Your writing space</p></div>
           </div>
-          <div className="flex flex-wrap items-center gap-2">
-            <Button variant="ghost" size="sm" disabled={saving} onClick={resetDraft}><FilePlus2 className="mr-1 h-4 w-4" /> New</Button>
-            <Button variant="outline" size="sm" disabled={saving} onClick={() => void save()}>Save poem</Button>
-            <CollectionLink />
-            <Badge variant="secondary"><Scroll className="h-3 w-3 mr-1" />
+          <div className="flex flex-wrap items-center gap-2 max-sm:contents">
+            <div className="flex flex-wrap items-center gap-2 max-sm:col-span-2 max-sm:justify-between max-sm:[&_button]:px-2 max-sm:[&_button]:gap-1 max-sm:[&_svg]:mr-0">
+              <Button variant="ghost" size="sm" disabled={saving} onClick={resetDraft}><FilePlus2 className="mr-1 h-4 w-4" /> New</Button>
+              <Button variant="default" size="sm" disabled={saving} onClick={() => void save()}>Save poem</Button>
+              <CollectionLink />
+            </div>
+            <Badge variant="secondary" className="max-sm:row-start-1 max-sm:col-start-2 max-sm:justify-self-end"><Scroll className="h-3 w-3 mr-1" />
               {!currentPoemId ? "Unsaved" : dirty ? "Modified" : "Saved"}
             </Badge>
           </div>
