@@ -48,7 +48,7 @@ export const PoetSelector = ({ selectedPoet, onPoetSelect }: PoetSelectorProps) 
               <span className="font-medium font-literary text-sm">{selected.name}</span>
               <Badge variant="secondary" className="text-xs font-literary">{selected.style}</Badge>
             </div>
-            <p className="text-xs text-muted-foreground italic font-literary leading-relaxed">
+            <p className="text-xs text-muted-foreground font-literary leading-relaxed">
               {selected.description}
             </p>
             <p className="mt-2 text-xs text-muted-foreground">

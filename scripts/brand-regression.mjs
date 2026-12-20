@@ -13,15 +13,15 @@ try {
     await page.goto(base + path);
     const favicon = page.locator('link[rel="icon"]');
     const href = await favicon.getAttribute("href");
-    assert.ok(href?.endsWith("/verse/assets/verse-mark.jpg"), `Unexpected favicon: ${href}`);
-    assert.equal(await favicon.getAttribute("type"), "image/jpeg");
+    assert.ok(href?.endsWith("/verse/assets/verse-mark.svg"), `Unexpected favicon: ${href}`);
+    assert.equal(await favicon.getAttribute("type"), "image/svg+xml");
 
     const title = await page.title();
     assert.ok(title.startsWith("Verse"));
     assert.ok(!title.includes(String.fromCodePoint(0x2014)));
 
     if (path !== "collection") {
-      const headerLogo = page.locator('header img[src*="verse-mark.jpg"]');
+      const headerLogo = page.locator('header img[src*="verse-mark.svg"]');
       await headerLogo.waitFor({ state: "visible" });
       assert.equal(
         new URL(await headerLogo.getAttribute("src"), base).href,

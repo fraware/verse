@@ -153,7 +153,7 @@ export default function Collection() {
             <section className="lg:col-span-1 space-y-3" aria-label="Saved poems">
               <h2 className="font-semibold mb-3">{poems.length} saved {poems.length === 1 ? "poem" : "poems"}</h2>
               {poems.map(poem => (
-                <Card key={poem.id} className={selectedPoem?.id === poem.id ? "border-literary-sage shadow-sm" : "border-muted"}>
+                <Card key={poem.id} className={selectedPoem?.id === poem.id ? "border-primary bg-secondary" : "border-muted"}>
                   <CardContent className="p-3 flex items-center gap-2">
                     <button
                       type="button"

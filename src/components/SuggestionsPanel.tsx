@@ -38,7 +38,7 @@ export function SuggestionsPanel({
         <Button variant="outline" onClick={onGenerateSuggestions} disabled={!hasContent} className="w-full">
           <BookOpen className="h-4 w-4 mr-2" /> Show examples
         </Button>
-        {!hasContent && <p className="text-sm italic text-muted-foreground">Start writing to explore examples.</p>}
+        {!hasContent && <p className="text-sm text-muted-foreground">Start writing to explore examples.</p>}
         {pending.length > 0 && (
           <p className="text-sm text-muted-foreground" role="status">
             {applicable.length === 0
@@ -55,7 +55,7 @@ export function SuggestionsPanel({
                 <p><span className="text-muted-foreground">From:</span> <span className="line-through">{suggestion.original_text}</span></p>
                 <p><span className="text-muted-foreground">To:</span> <span className="font-medium text-literary-sage">{suggestion.suggested_text}</span></p>
               </div>
-              <p className="text-xs text-muted-foreground italic">{suggestion.explanation}</p>
+              <p className="text-xs text-muted-foreground">{suggestion.explanation}</p>
               {!isApplicable && <p className="text-xs text-muted-foreground">Illustration only. This exact phrase is absent from your draft.</p>}
               <div className="flex gap-2">
                 <Button size="sm" onClick={() => onAcceptSuggestion(suggestion.id)} disabled={!isApplicable}>

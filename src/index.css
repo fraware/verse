@@ -6,60 +6,44 @@
 
 @layer base {
   :root {
-    --background: 46 20% 97%;
-    --foreground: 25 15% 15%;
-
-    --card: 50 15% 95%;
-    --card-foreground: 25 15% 15%;
-
-    --popover: 50 15% 95%;
-    --popover-foreground: 25 15% 15%;
-
-    --primary: 156 25% 35%;
-    --primary-foreground: 46 20% 97%;
-
-    --secondary: 40 25% 88%;
-    --secondary-foreground: 25 15% 15%;
-
-    --muted: 40 15% 92%;
-    --muted-foreground: 25 10% 39%;
-
-    --accent: 45 35% 85%;
-    --accent-foreground: 25 15% 15%;
-
-    --literary-gold: 45 45% 75%;
-    --literary-sage: 156 25% 35%;
-    --literary-ink: 25 15% 25%;
-    --literary-parchment: 46 20% 97%;
-    --literary-shadow: 25 8% 35%;
-
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 156 40% 28%;
-
-    --radius: 0.5rem;
-
-    --sidebar-background: 0 0% 98%;
-
-    --sidebar-foreground: 240 5.3% 26.1%;
-
-    --sidebar-primary: 240 5.9% 10%;
-
-    --sidebar-primary-foreground: 0 0% 98%;
-
-    --sidebar-accent: 240 4.8% 95.9%;
-
-    --sidebar-accent-foreground: 240 5.9% 10%;
-
-    --sidebar-border: 220 13% 91%;
-
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    /* Paper, ink and a single muted accent. Tailwind consumes HSL channels. */
+    --background: 45.00 28.57% 97.25%;
+    --foreground: 60.00 8.82% 13.33%;
+    --card: 48.00 100.00% 99.02%;
+    --muted: 40.00 24.32% 92.75%;
+    --muted-foreground: 60.00 4.81% 36.67%;
+    --secondary: 38.18 25.58% 91.57%;
+    --accent: 38.18 20.00% 89.22%;
+    --literary-sage: 5.81 17.51% 34.71%;
+    --destructive: 3.27 57.29% 37.65%;
+    --border: 36.92 16.05% 84.12%;
+    --input: 37.50 7.92% 60.39%;
+    --card-foreground: var(--foreground);
+    --popover: var(--card);
+    --popover-foreground: var(--foreground);
+    --primary: var(--foreground);
+    --primary-foreground: var(--background);
+    --secondary-foreground: var(--foreground);
+    --accent-foreground: var(--foreground);
+    --literary-gold: var(--secondary);
+    --literary-ink: var(--foreground);
+    --literary-parchment: var(--background);
+    --literary-shadow: var(--muted-foreground);
+    --destructive-foreground: var(--background);
+    --ring: var(--literary-sage);
+    --sidebar-background: var(--background);
+    --sidebar-foreground: var(--foreground);
+    --sidebar-primary: var(--primary);
+    --sidebar-primary-foreground: var(--background);
+    --sidebar-accent: var(--accent);
+    --sidebar-accent-foreground: var(--foreground);
+    --sidebar-border: var(--border);
+    --sidebar-ring: var(--ring);
+    --radius: 0.3rem;
   }
 
   .dark {
+    --literary-sage: 12 30% 80%;
     --background: 222.2 84% 4.9%;
     --foreground: 210 40% 98%;
 
@@ -104,7 +88,22 @@
   }
 
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground font-literary;
+    font-kerning: normal;
+  }
+
+  ::selection {
+    background: hsl(var(--literary-sage) / 0.18);
+  }
+
+  h1, h2, h3 {
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 3px;
   }
 }
 /* Respect motion preferences without changing the design for other users. */

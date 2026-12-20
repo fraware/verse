@@ -1,7 +1,7 @@
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 
-const mark = "assets/verse-mark.jpg";
+const mark = "assets/verse-mark.svg";
 const favicon = "public/" + mark;
 const files = ["index.html", "README.md"];
 function collect(directory) {

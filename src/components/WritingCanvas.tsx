@@ -30,8 +30,8 @@ export const WritingCanvas = ({ content, onContentChange, onPassageSelect, place
 
   return (
     <Card className={cn(
-      "border-none shadow-none bg-card/50 backdrop-blur-sm transition-all duration-300",
-      isFocused && "bg-card/80 shadow-lg"
+      "border-border bg-card transition-colors duration-150",
+      isFocused && "border-primary"
     )}>
       <div className="p-4 sm:p-8">
         <Textarea
@@ -45,7 +45,7 @@ export const WritingCanvas = ({ content, onContentChange, onPassageSelect, place
           className={cn(
             "min-h-[500px] resize-none border-none bg-transparent",
             "font-literary text-lg leading-relaxed tracking-wide",
-            "placeholder:text-muted-foreground/60 placeholder:italic",
+            "placeholder:text-muted-foreground",
             "focus-visible:ring-2 motion-reduce:transition-none",
             "text-foreground/90"
           )}
