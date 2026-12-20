@@ -112,7 +112,7 @@ export default function Collection() {
           <p className="mt-2 text-muted-foreground">Saved only in this browser. Download backups to protect your work.</p>
         </header>
         {error && <div role="alert" className="border border-destructive rounded-md p-4 mb-6 text-destructive">{error}</div>}
-        <div className="mb-8 flex flex-wrap gap-3">
+        <div className="flex flex-wrap gap-3">
           <Button onClick={exportCollection} variant="outline" disabled={!!error || loading}>
             <Download className="h-4 w-4 mr-2" /> Export backup
           </Button>
@@ -121,10 +121,24 @@ export default function Collection() {
           </Button>
           <input
             ref={fileRef} type="file" accept=".json,application/json"
-            aria-label="Choose a Verse backup file" className="sr-only"
+            aria-label="Choose a Verse backup file" hidden
             onChange={importCollection}
           />
         </div>
+        <details className="mt-3 mb-8 max-w-prose">
+          <summary className="w-fit cursor-pointer py-2 underline underline-offset-4 focus-visible:outline-2">
+            How to check a backup
+          </summary>
+          <ol className="list-decimal space-y-2 pl-5">
+            <li>Save your edits, then choose <strong>Export backup</strong>.</li>
+            <li>Find the new JSON file in your downloads. Open it in a local text editor and check your titles and latest saved lines.</li>
+            <li>Store the file privately. It contains your poems in plain text. Keep it off online validators.</li>
+            <li>To check recovery, use <strong>Restore backup</strong> in an empty browser profile and review your poems. Keep the original file.</li>
+          </ol>
+          <p className="mt-2">
+            Restore merges by ID. It adds missing poems and keeps existing versions, even if the backup has newer text.
+          </p>
+        </details>
         {loading ? <p role="status">Loading your local collection…</p> : poems.length === 0 ? (
           <Card className="border-literary-sage/20">
             <CardContent className="py-16 text-center">

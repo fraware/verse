@@ -17,6 +17,24 @@ try {
   await collection.goto(base + "collection");
   await collection.getByText("Your collection is empty").waitFor();
 
+  const guide = collection.locator("details").filter({ hasText: "How to check a backup" });
+  const summary = guide.locator("summary");
+  const steps = guide.getByRole("list");
+  const viewport = collection.viewportSize();
+  await collection.setViewportSize({ width: 320, height: 640 });
+  assert.equal(await steps.isVisible(), false);
+  await summary.focus();
+  await collection.keyboard.press("Enter");
+  await steps.waitFor();
+  assert.match(await steps.innerText(), /local text editor/);
+  assert.match(await steps.innerText(), /plain text/);
+  assert.match(await guide.innerText(), /merges by ID/);
+  assert.ok(await collection.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
+    "Expanded backup guide must fit a narrow screen");
+  await collection.keyboard.press("Space");
+  await steps.waitFor({ state: "hidden" });
+  await collection.setViewportSize(viewport);
+
   const editor = await context.newPage();
   await editor.goto(base + "write");
   await editor.getByLabel("Title").fill("Fresh export regression");
