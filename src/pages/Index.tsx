@@ -229,7 +229,7 @@ export default function Index() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-3 max-sm:grid max-sm:grid-cols-[1fr_auto]">
           <div className="flex items-center gap-3">
             <VerseMark />
-            <div><h1 className="text-xl font-bold">Verse</h1><p className="text-xs text-muted-foreground">Your writing space</p></div>
+            <h1 className="text-3xl">Verse</h1>
           </div>
           <div className="flex flex-wrap items-center gap-2 max-sm:contents">
             <div className="flex flex-wrap items-center gap-2 max-sm:col-span-2 max-sm:justify-between max-sm:[&_button]:px-2 max-sm:[&_button]:gap-1 max-sm:[&_svg]:mr-0">
@@ -247,7 +247,7 @@ export default function Index() {
         {blocker.state === "blocked" && (
           <section role="alert" aria-labelledby="verse-unsaved-heading"
             className="mb-6 space-y-3 rounded border border-destructive p-4">
-            <h2 id="verse-unsaved-heading" className="font-semibold">Unsaved draft</h2>
+            <h2 id="verse-unsaved-heading" className="font-normal">Unsaved draft</h2>
             <p>Your writing has not been saved. Keep editing or explicitly discard
               your local changes before leaving this page.</p>
             {saving && <p role="status">A save is still in progress. Finish it before leaving.</p>}
@@ -271,10 +271,10 @@ export default function Index() {
         )}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           <div className="lg:col-span-2">
-            <label className="block mb-2 text-sm font-medium" htmlFor="poem-title">Title</label>
+            <label className="block mb-2 text-sm font-normal" htmlFor="poem-title">Title</label>
             <Input id="poem-title" value={title} onChange={event => { setTitle(event.target.value); revision.current += 1; setDirty(true); }}
               className="mb-4 bg-card/60 text-lg" maxLength={200} />
-            <label htmlFor="poem-content" className="block mb-2 text-sm font-medium">Poem</label>
+            <label htmlFor="poem-content" className="block mb-2 text-sm font-normal">Poem</label>
             <WritingCanvas content={content} onContentChange={changeContent}
               onPassageSelect={setCraftSelection}
               placeholder={"Begin your verse here...\n\nYour words stay in this browser."} />
@@ -295,9 +295,6 @@ export default function Index() {
           </aside>
         </div>
       </main>
-      <footer className="mt-12 py-8 border-t text-center text-sm text-muted-foreground">
-        Verse | A private, browser-based writing companion
-      </footer>
     </div>
   );
 }

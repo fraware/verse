@@ -76,7 +76,7 @@ export function CraftExperiments({ content, selection, onApply, canUndo, onUndo 
         </div>
         {currentPreview && (
           <section aria-label="Craft experiment preview" className="space-y-3 rounded-md border border-literary-sage/30 p-3">
-            <p className="font-medium text-sm">
+            <p className="font-normal text-sm">
               Preview only: {CRAFT_OPERATIONS.find(item => item.id === currentPreview.operation)?.label}
             </p>
             <p className="text-xs text-muted-foreground">

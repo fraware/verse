@@ -53,7 +53,7 @@ export function SuggestionsPanel({
               <Badge variant="secondary" className="capitalize">{suggestion.type}</Badge>
               <div className="text-sm">
                 <p><span className="text-muted-foreground">From:</span> <span className="line-through">{suggestion.original_text}</span></p>
-                <p><span className="text-muted-foreground">To:</span> <span className="font-medium text-literary-sage">{suggestion.suggested_text}</span></p>
+                <p><span className="text-muted-foreground">To:</span> <span className="font-normal text-literary-sage">{suggestion.suggested_text}</span></p>
               </div>
               <p className="text-xs text-muted-foreground">{suggestion.explanation}</p>
               {!isApplicable && <p className="text-xs text-muted-foreground">Illustration only. This exact phrase is absent from your draft.</p>}

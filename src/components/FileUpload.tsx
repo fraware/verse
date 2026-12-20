@@ -57,7 +57,7 @@ export function FileUpload({ onTextImport, initialOpen = false }: Props) {
       </CardTitle></CardHeader>
       <CardContent className="space-y-3">
         <p className="text-sm text-muted-foreground">Open a UTF-8 .txt file (up to 1 MB). Text stays in your browser.</p>
-        {initialOpen && <p className="text-sm font-medium text-literary-sage">Choose a file below to begin importing.</p>}
+        {initialOpen && <p className="text-sm font-normal text-literary-sage">Choose a file below to begin importing.</p>}
         <Button ref={buttonRef} variant="outline" className="w-full" onClick={() => inputRef.current?.click()}>
           <Upload className="h-4 w-4 mr-2" /> Choose text file
         </Button>

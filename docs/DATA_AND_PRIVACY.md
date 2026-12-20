@@ -48,7 +48,7 @@ The separate `/study` route provides a voluntary research instrument. It collect
 ## Trust and failure boundaries
 
 - A public GitHub repository contains application source, **not users' poems**. Browser writing does not enter the GitHub repository.
-- Typography is bundled with the site using Fontsource packages; the application does not request Google Fonts at runtime. Crimson Text and IBM Plex Mono are OFL-1.1 fonts. Normal network metadata is shared with the static site host when loading application assets.
+- Typography is bundled with the site using Fontsource; the application does not request Google Fonts at runtime. Crimson Text is licensed under OFL-1.1. Normal network metadata is shared with the static site host when loading application assets.
 - There is no built-in server account, remote database, or cloud backup. The only database is IndexedDB in the local browser profile.
 - Browser-local storage is not encrypted by Verse or protected by per-person logins. People sharing the same device **and browser profile** have access to the same saved poems. Use separate browser profiles or device accounts if you need separation.
 - A browser can deny IndexedDB or clipboard access, or storage can reach its quota. Save actions report failure without claiming success or deleting unsaved editor text.

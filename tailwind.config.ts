@@ -19,7 +19,7 @@ export default {
 			fontFamily: {
 				'serif': ['Crimson Text', 'Georgia', 'serif'],
 				'literary': ['Crimson Text', 'Georgia', 'serif'],
-				'mono': ['IBM Plex Mono', 'monospace'],
+				'mono': ['Crimson Text', 'Georgia', 'serif'],
 			},
 			colors: {
 				border: 'hsl(var(--border))',

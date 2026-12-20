@@ -6,18 +6,19 @@
 
 @layer base {
   :root {
-    /* Paper, ink and a single muted accent. Tailwind consumes HSL channels. */
-    --background: 45.00 28.57% 97.25%;
-    --foreground: 60.00 8.82% 13.33%;
-    --card: 48.00 100.00% 99.02%;
-    --muted: 40.00 24.32% 92.75%;
-    --muted-foreground: 60.00 4.81% 36.67%;
-    --secondary: 38.18 25.58% 91.57%;
-    --accent: 38.18 20.00% 89.22%;
-    --literary-sage: 5.81 17.51% 34.71%;
-    --destructive: 3.27 57.29% 37.65%;
-    --border: 36.92 16.05% 84.12%;
-    --input: 37.50 7.92% 60.39%;
+    color-scheme: light;
+    --background: 0 0% 100%;
+    --foreground: 0 0% 10%;
+    --card: var(--background);
+    --muted: 0 0% 94%;
+    --muted-foreground: 0 0% 35%;
+    --secondary: var(--background);
+    --accent: 0 0% 96%;
+    --literary-sage: var(--foreground);
+    --destructive: var(--foreground);
+    --border: 0 0% 86%;
+    --input: 0 0% 60%;
+    --action: 158 65.22% 18.04%;
     --card-foreground: var(--foreground);
     --popover: var(--card);
     --popover-foreground: var(--foreground);
@@ -42,47 +43,6 @@
     --radius: 0.3rem;
   }
 
-  .dark {
-    --literary-sage: 12 30% 80%;
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
-
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
-
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
-
-    --primary: 210 40% 98%;
-    --primary-foreground: 222.2 47.4% 11.2%;
-
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
-
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
-
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
-
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 212.7 26.8% 83.9%;
-    --sidebar-background: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
-  }
-}
-
-@layer base {
   * {
     @apply border-border;
   }
@@ -90,6 +50,13 @@
   body {
     @apply bg-background text-foreground font-literary;
     font-kerning: normal;
+    font-synthesis: none;
+  }
+
+  strong, b, em, i, cite, pre, code, kbd, samp, optgroup {
+    font-family: inherit;
+    font-style: normal;
+    font-weight: 400;
   }
 
   ::selection {

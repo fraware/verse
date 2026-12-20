@@ -36,11 +36,12 @@ const bundleText = [html, ...assets.filter(name => /\.(css|js)$/.test(name)).map
 if (/fonts\.googleapis\.com|fonts\.gstatic\.com/.test(bundleText)) {
   throw new Error('Google Fonts reference found in the output despite first-party font policy');
 }
-if (!assets.some(name => name.endsWith('.woff2'))) {
-  throw new Error('Expected self-hosted WOFF2 font assets');
+const fonts = assets.filter(name => /\.woff2?$/.test(name));
+if (!fonts.some(name => name.endsWith('.woff2')) ||
+    fonts.some(name => !name.startsWith('crimson-text-latin-400-normal-'))) {
+  throw new Error('Expected only self-hosted Crimson Text Regular');
 }
-if (!existsSync(join(outputDir, 'fonts', 'crimson-text-OFL.txt')) ||
-    !existsSync(join(outputDir, 'fonts', 'ibm-plex-mono-OFL.txt'))) {
+if (!existsSync(join(outputDir, 'fonts', 'crimson-text-OFL.txt'))) {
   throw new Error('Missing redistributable font license notices');
 }
 if (!bundleText.includes('verse-mark.svg')) {
